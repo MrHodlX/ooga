@@ -28,8 +28,8 @@ const web=(g,a,b,c,e=0,closed=true,flip=false)=>{
 const strip=(g,rows,colors,closed=true,flip=false)=>{
  for(let j=1;j<rows.length;j++)web(g,rows[j-1],rows[j],colors[j-1],0,closed,flip);
 };
-const poly=(g,p,c,e=0)=>patch(g,p,c,e,
- p.reduce((v,q,i)=>{const r=p[(i+1)%p.length];return v+q[0]*r[1]-q[1]*r[0];},0)<0);
+const poly=(g,p,c,e=0,f=1)=>patch(g,p,c,e,
+ f*p.reduce((v,q,i)=>{const r=p[(i+1)%p.length];return v+q[0]*r[1]-q[1]*r[0];},0)<0);
 const plate=(g,x,y,z,w,h,t,c,s=ink,b=.07,a=0,e=0)=>{
  const H=BL.heroBody;
  H.slab(g,H.rect(x-w/2,x+w/2,y-h/2,y+h/2,z,Math.min(w*.3,h*.3,b),a),front,t,.92,c,s,e);
@@ -68,11 +68,12 @@ const crown=cached(()=>{
  const pleat=band(.98,.864,1.87,.42,.6),peak=band(1,1,-.46,.8,-.54);
  const back=band(.916,.927,-2.66,.5,-.18),seam=band(.651,.722,-4.02,.35,.14);
  const ends=band(.32,.393,-4.67,.05,.04);
+ for(const p of ends)p[2]=p[2]*.3-3.32;
  const shade=span.map((_,j)=>[petrol,edge,cloth,reef,petrol,slate][hash(j)%6]);
  const welt=span.map((_,j)=>[jade,thread,fold,smoke,thread][hash(j+1)%5]);
  strip(g,[expand(.83,.82,-2),expand(.954,.954,-.31),rim,lip,outside,pleat,peak,back,seam,ends],
   [ink,pitch,welt,reef,shade,shade,petrol,cloth,petrol]);
- patch(g,ends,cloth);
+ ends.forEach((p,j)=>patch(g,[p,ends[(j+1)%26],[0,2.64,-5.2]],cloth));
  const ridge=(a,b,i,t,width,c)=>{
   const j=(i+1)%a.length,p=mix(a[i],a[j],t),q=mix(b[i],b[j],t);
   const x=mix(a[i],a[j],t+width),y=mix(b[i],b[j],t+width*.31);
@@ -89,7 +90,6 @@ const crown=cached(()=>{
   ridge(outside,pleat,j,.12,.44,j%3?thread:jade);
   ridge(pleat,peak,j,.26,.3,j%4?fold:jade);
   if(j%2)ridge(outside,pleat,j,.59,.23,fold);
-  if(j%3)ridge(back,seam,j,.3,.22,fold);
  }
  for(const [a,b] of [[outside,pleat],[pleat,peak],[peak,back],[back,seam],[seam,ends]]){
   const trim=r=>[mix(r[0],r.at(-1),.09),[r[0][0],r[0][1]+.071,r[0][2]-.035],mix(r[0],r[1],.09)];
@@ -235,10 +235,10 @@ const hoodSeat=k=>{
   [pitch,cloth,edge,petrol,thread,reef,cloth,ink]);
  return BL.heroBody.scaled(g,k.u);
 };
-const beacon=(g,x,y,z)=>{
- const at=(a,b,d)=>[x+a,y+b,z+d+.14*a];
+const beacon=(g,x,y,z,f=1,r=1,k=.14)=>{
+ const at=(a,b,d)=>[x+f*a*r,y+b*r,z+f*(d+k*a)*r];
  rotor(g,12,at,[[1.08,-.51],[1.16,-.17,pitch],[1.11,-.04,edge],[1.02,0,fold],[.94,.02,"#319518",.18],[.89,.026,petrol]]);
- const mark=(p,c,e)=>poly(g,p.map(([a,b])=>at(a,b,.067)),c,e);
+ const mark=(p,c,e)=>poly(g,p.map(([a,b])=>at(a,b,.067)),c,e,f);
  for(let i=0;i<3;i++){
   const t=i*tau/3;
   const spin=(a,b)=>[a*Math.cos(t)-b*Math.sin(t),a*Math.sin(t)+b*Math.cos(t)];
@@ -247,7 +247,7 @@ const beacon=(g,x,y,z)=>{
    const halo=loop.map(([a,b],i)=>spin(s*(a+(i<5?-.045:.057)),b));
    for(let j=0;j<4;j++){
     const shape=[halo[j],halo[j+1],halo[7-j],halo[8-j]];
-    poly(g,shape.map(([a,b])=>at(a,b,.05)),"#0fac12",1.45);
+    poly(g,shape.map(([a,b])=>at(a,b,.05)),"#0fac12",1.45,f);
    }
    const line=loop.map(([a,b])=>spin(s*a,b));
    for(let j=0;j<4;j++)mark([line[j],line[j+1],line[7-j],line[8-j]],j===3?mint:lime,1.64);
@@ -297,6 +297,7 @@ const jacket=k=>{
  plate(g,0,4.74,2.38,.27,.46,.135,alloy,edge);
  plate(g,0,4.66,2.51,.11,.18,.024,pitch);
  beacon(g,-2.54,5.99,3.18);
+ beacon(g,...on(0,4.4,.2,-1),-1,1.05,0);
  g.fringe=g.belt=g.faces.length;
  layer([.57,.64,.76,1,1.54,1.65,1.74],[.08,.34,.38,.37,.35,.33,.1],[ink,thread,pitch,slate,fold,ink]);
  for(const s of sides){
@@ -364,7 +365,7 @@ const frame=(k,wear)=>{
   [-1.56,1.91,1.98,.83,0,-.26],[-1.7,1.94,2,.84,0,-.29],[-1.9,1.89,1.96,.81,0,-.31],
   [-2.19,1.78,1.85,.8,0,-.36],[-3.63,1.61,1.73,.7,0,-.55],
   [-4.66,1.43,1.49,.59,0,-.9],[-5.71,.88,1,.37,0,-1.07]],
-  [fold,edge,petrol,thread,slate,edge,cloth,slate,pitch]);
+  [fold,edge,petrol,ice,slate,edge,cloth,slate,pitch]);
  for(let j=-1;j<=1;j++){
   const x=.55*j;
   poly(upper,[[x-.31,-.75,1.903],[x-.12,-.75,1.904],[x+.29,-1.54,1.74]],j?fold:jade);
