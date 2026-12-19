@@ -55,9 +55,10 @@ if(j%2)ridge(a,b,j,.59,.23,K)
 }
 return H.scaled(g,1/16)
 });
-let glass=(g,s)=>{
+let glass=(g,s,rim)=>{
 let c=co(.22),a=si(.22)*s,at=(x,y,z)=>[1.96*s+x*c+z*a,3.83+y,3.94+z*c-x*a],ruby="#ec0f1e",rose="#c30d38",blush="#db688a",gold="#f9eaaf",honey="#f79c3d",copper="#d96029",petal="#ffc7e1",silk="#fff2f9",palm="#f07499",berry="#b32459";
-rot(g,20,at,[[1.67,-1.76],[1.91,-.76,I],[1.94,.12,S],[1.83,.38,J],[1.79,.46,U],[1.69,.46,X],[1.64,.43,P],[1.54,.49,"#351f24"],[1.51,.52,rose,.45],[1.44,.54,red,1.06],[1.37,.525,blush,1.1],[1.34,.52,ruby,.92]]);
+if(!rim){
+rot(g,20,at,[[1.54,.49],[1.51,.52,rose,.45],[1.44,.54,red,1.06],[1.37,.525,blush,1.1],[1.34,.52,ruby,.92]]);
 let dep=z=>.54+(z-.54)*.43,lay=(p,z,t,e)=>poly(g,p.map(([x,y])=>at(x,y,dep(z))),t,e),ring=ar(20,i=>{
 let a=(i+.5)*tt/20;
 return at(1.335*co(a),1.335*si(a),.531)
@@ -112,6 +113,9 @@ h("-1040,312 -948,421 -843,352 -735,21 -811,-41",.719,silk,1.03);
 h("-811,-41 -735,21 -451,-207 -269,-484 -398,-612 -606,-329",.725,petal,.78);
 h("-451,-207 -164,-268 87,-297 195,-371 -215,-395 -269,-484",.733,silk,.91);
 h("-643,-975 -398,-612 -269,-484 -355,-823",.735,petal,.66);
+return
+}
+rot(g,20,at,[[1.67,-1.76],[1.91,-.76,I],[1.94,.12,S],[1.83,.38,J],[1.79,.46,U],[1.69,.46,X],[1.64,.43,P],[1.54,.49,"#351f24"]]);
 for(let j=0;j<8;j++){
 let t=tt*(j+.5)/8;
 rot(g,6,(x,y,z)=>at(x+1.82*si(t),y+1.82*co(t),z),[[.077,.317],[.066,.42,j%2?T:U]])
@@ -386,10 +390,16 @@ append(hand,H.scaled(b,u))
 A(p.torso,N({geometry:coat(k,pts)}));
 let eyes=G(),en=[];
 for(let s of ss)glass(eyes,s);
+t.headGlassFaces=eyes.faces.length;
+let m=eyes.verts.length/3;
+for(let s of ss)glass(eyes,s,true);
 let n=eyes.verts.length/3;
 for(let i=0;i<n;i++){
 let p=vert(eyes,i),s=Math.sign(p[0]);
-en.push(...sub(p,[1.96*s,3.83,3.94]).map((x,j)=>[.22*s,0,1][j]+.6*x))
+if(i<m){
+let a=si(.22)*s,c=co(.22),x=.65*((p[0]-1.96*s)*c-(p[2]-3.94)*a);
+en.push(a+c*x,.65*(p[1]-3.83),c-a*x)
+}else en.push(...sub(p,[1.96*s,3.83,3.94]).map((x,j)=>[.22*s,0,1][j]+.6*x))
 }
 let head=()=>{
 let g=lining(k);
@@ -602,7 +612,7 @@ return node
 };
 window.BL.characters.add({
 handle:"MrHodlX",joined:1788800920,lastCommit:1788200000,
-look:{frame:2,build:"normal",height:1.3,skin:"#1b232c",hairless:true,noBrow:true,face:"none",gasMask:true,stoneAxe:true,headGlossFaces:1006},
+look:{frame:2,build:"normal",height:1.3,skin:"#1b232c",hairless:true,noBrow:true,face:"none",gasMask:true,stoneAxe:true,headGlossFaces:1010,headGlassFaces:598},
 dress:{
 club:k=>({default:stick(k.h),rest:{x:0,y:pi/2,z:.24},carry:{x:0,y:pi/2,z:.95}}),
 headgear(k){fit(k,mask())},
