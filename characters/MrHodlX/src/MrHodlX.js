@@ -33,26 +33,72 @@ l=b
 }
 pt(g,l,r.at(-1)[2],r.at(-1)[3]||0)
 };
-let hood=C(()=>{
-let g=G(),mirror=a=>a.concat(a.slice(1,-1).reverse().map(([x,...r])=>[-x,...r])),rim=mirror(q("0,647,496 119,638,491 219,615,467 304,588,432 377,528,397 406,454,359 413,361,347 407,260,318 387,139,276 385,58,291 369,-49,305 276,-127,257 132,-149,233 0,-148,228")),ex=(x,y,z)=>rim.map(([a,b,c])=>[a*x,2.5+(b-2.5)*y,c+z]),span=mirror(q("0,951 128,940 234,887 336,786 412,680 449,574 460,458 471,316 488,183 470,41 457,-70 342,-159 197,-191 0,-199")),band=(w,h,z,l,s,r=1)=>span.map(([x,y],j)=>{
+let el=([y,w,d,x,z],a,h=0)=>{
+let s=si(a),k=co(a),r=(ab(s)**2.4+ab(k)**2.4)**(-1/2.4);
+return[x+(w*r+h)*s,y,z+(d*r+h)*k]
+},sp=(a,m=3)=>a.flatMap((p,i)=>{
+let b=a[i+1],o=a[i-1]||p,n=a[i+2]||b;
+return b?ar(m,k=>{
+let t=k/m;
+return p.map((v,j)=>v+t/2*(b[j]-o[j]+t*(2*o[j]-5*v+4*b[j]-n[j]+t*(3*v-o[j]-3*b[j]+n[j]))))
+}):[p]
+}),skin=(g,a,c,e=3)=>{
+let v=a.map(r=>r.map(p=>V(g,...p))),n=a[0].length;
+for(let j=1;j<v.length;j++)for(let i=0;i<n;i++){
+let k=(i+1)%n;
+F(g,[v[j-1][i],v[j-1][k],v[j][k],v[j][i]],R(c(j-1,i)))
+}
+if(e&1)F(g,v[0].slice().reverse(),R(c(0,0)));
+if(e&2)F(g,v.at(-1),R(c(v.length-2,0)));
+return g
+},tube=(g,a,c,n=20,e)=>skin(g,a.map(r=>ar(n,i=>el(r,tt*i/n))),c,e),weld=g=>{
+let at={},v=[];
+for(let f of g.faces)f.i=aa(f.i,i=>{
+let p=aa(g.verts.slice(3*i,3*i+3)),k=p.map(x=>x.toFixed(3))+"";
+if(!(k in at))at[k]=v.length/3,v.push(...p);
+return at[k]
+});
+g.verts=v;
+return g
+},speck=(g,a,n,u0,u1,m,s,z)=>{
+for(let i=0;i<n;i++){
+let u=(u0+(u1-u0)*(i*.7549%1))*(a.length-1),t=m+s*((i*.5698+.13)%1-.5),r=z*(.5+(hash(i)%10/9)**2),j=u|0,h=hy(a[j+1][0]-a[j][0],1e-3);
+pt(g,ar(6,k=>{
+let b=k*tt/6,q=u+r/h*si(b),l=mx(0,mn(a.length-2,q|0));
+return el(mix(a[l],a[l+1],q-l),t+r*(.7+hash(i*7+k)%5/9)*co(b)/a[j][1],.012)
+}),["#b9a999","#a8968a","#8f7d70"][hash(i+5)%3])
+}
+},coin=(put,w=1)=>{
+let bar=(x,y,w,h)=>put([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+for(let i=0;i<w;i++)bar(-.242,-.39+.78*i/w,.167,.78/w);
+for(let y of[-.39,.25])bar(-.371,y,.438,.14);
+bar(-.091,-.058,.163,.129);
+for(let x of[-.217,-.012])for(let y of[-.535,.387])bar(x,y,.1,.148);
+for(let[x,y,r,h]of[[.036,.16,.296,.23],[.045,-.16,.34,.23]]){
+let arc=(i,d)=>{
+let a=tt*(i/12-.25);
+return[x+(r-d*.162)*co(a),y+(h-d*.138)*si(a)]
+};
+for(let j=0;j<6;j++)put([arc(j,0),arc(j+1,0),arc(j+1,1),arc(j,1)])
+}
+};
+let mirror=a=>a.concat(a.slice(1,-1).reverse().map(([x,...r])=>[-x,...r])),rim=mirror(q("0,647,496 119,638,491 219,615,467 304,588,432 377,528,397 406,454,359 413,361,347 407,260,318 387,139,276 385,58,291 369,-49,305 276,-127,257 132,-149,233 0,-148,228")),ex=(x,y,z)=>rim.map(([a,b,c])=>[a*x,2.5+(b-2.5)*y,c+z]),span=mirror(q("0,951 128,940 234,887 336,786 412,680 449,574 460,458 471,316 488,183 470,41 457,-70 342,-159 197,-191 0,-199")),band=(w,h,z,l,s,r=1)=>span.map(([x,y],j)=>{
 let a=mx(0,(y-3)/6.33),b=(hash(j+100)%7-3)*r;
 return[w*x+l*a,2+(y-2)*h+b*.026,z+s*a+.12*b]
-}),a=ex(1.112,1.151,-.15),b=band(.98,.864,1.87,.42,.6),c=band(1,1,-.46,.8,-.54,.35),d=band(.916,.927,-2.66,.5,-.18,0),e=band(.651,.722,-4.02,.35,.14,0),f=band(.32,.393,-4.79,.05,0,0),shade=span.map((_,j)=>[O,E,D,J,O,S][hash(j)%6]),welt=span.map((_,j)=>[Y,T,K,W,T][hash(j+1)%5]);
-strip(g,[ex(.83,.82,-2),ex(.954,.954,-.31),rim,ex(1.052,1.064,.245),a,b,c,d,e,f],[I,P,welt,J,shade,shade,O,D,O]);
-pt(g,f,D);
-let ridge=(a,b,i,t,w,c)=>{
-let j=(i+1)%a.length,p=mix(a[i],a[j],t),q=mix(b[i],b[j],t),x=mix(a[i],a[j],t+w),y=mix(b[i],b[j],t+w*.31),lift=v=>[v[0]*1.012,v[1]+.01*(v[1]-2),v[2]+(v[2]>0?.033:-.04)],m=lift(mix(p,x,.5)),n=lift(mix(q,y,.5));
-pt(g,[p,m,n,q],c);
-pt(g,[m,x,y,n],O);
-pt(g,[x,m,p],D);
-pt(g,[q,n,y],D)
-};
-for(let j=0;j<26;j++){
-if(j>9&&j<17)continue;
-ridge(a,b,j,.12,.44,j%3?T:Y);
-ridge(b,c,j,.26,.3,j%4?K:Y);
-if(j%2)ridge(a,b,j,.59,.23,K)
-}
+}),dome=sp([ex(1.112,1.151,-.15),band(.98,.864,1.87,.42,.6),band(1,1,-.46,.8,-.54,.35),band(.916,.927,-2.66,.5,-.18,0),band(.651,.722,-4.02,.35,.14,0),band(.32,.393,-4.79,.05,0,0),band(.1,.13,-5,0,0,0)].map(r=>r.flat())).map(r=>ar(26,i=>r.slice(3*i,3*i+3))),mark=(g,f,c="#f7931a")=>coin(p=>poly(g,p.map(([x,y])=>{
+x*=-3.3;y=y*3.3+4.7;
+return f([x,y,-5.06+.083*x*x+.042*(y-2.6)**2])
+}),c,.3,-1),3);
+let hood=C(()=>{
+let g=G(),welt=span.map((_,j)=>[Y,T,K,W,T][hash(j+1)%5]);
+strip(g,[ex(.83,.82,-2),ex(.954,.954,-.31),rim,ex(1.052,1.064,.245),dome[0]],[I,P,welt,J]);
+let fold=(i,j)=>si(i*.78+1.6*si(i*.31))*si(pi*mn(1,j/10));
+skin(g,dome.map((r,j)=>r.flatMap((p,i)=>[p,mix(p,r[(i+1)%26],.5)]).map(([x,y,z],i)=>{
+let k=1+.036*fold(i,j);
+return[x*k,2.5+(y-2.5)*k,z]
+})),()=>J,2);
+mark(g,p=>p);
+g.smooth=true;
 return H.scaled(g,1/16)
 });
 let glass=(g,s,rim)=>{
@@ -72,18 +118,7 @@ rot(g,20,disc,[[.77,.553],[.799,.567,"#781731"],[.793,.581,copper,.38],[.748,.59
 let gl=(p,c,e)=>poly(g,p.map(([x,y])=>disc(x,y,.621)),c,e);
 gl(q("-642,0 -566,290 -290,563 0,640 280,570 -390,-480",1000),gold,.81);
 gl(q("-3,-64 57,28 64,0 57,-28 28,-57"),honey,.75);
-let stamp=p=>poly(g,p.map(([x,y])=>disc(.975*x+.22*y,.975*y-.22*x,.635)),"#470428",.06),bar=(x,y,w,h)=>stamp([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
-bar(-.242,-.39,.167,.78);
-for(let y of[-.39,.25])bar(-.371,y,.438,.14);
-bar(-.091,-.058,.163,.129);
-for(let x of[-.217,-.012])for(let y of[-.535,.387])bar(x,y,.1,.148);
-for(let[x,y,r,h]of[[.036,.16,.296,.23],[.045,-.16,.34,.23]]){
-let arc=(i,d)=>{
-let a=tt*(i/12-.25);
-return[x+(r-d*.162)*co(a),y+(h-d*.138)*si(a)]
-};
-for(let j=0;j<6;j++)stamp([arc(j,0),arc(j+1,0),arc(j+1,1),arc(j,1)])
-}
+coin(p=>poly(g,p.map(([x,y])=>disc(.975*x+.22*y,.975*y-.22*x,.635)),"#470428",.06));
 let hand=(p,z,t,e)=>lay(p.map(([x,y])=>[x*s,y]),z,t,e),finger=(p,w,z)=>{
 let rows=q(p,1000).map(([x,y],j)=>{
 let h=w*[1.14,1,.78,.41][j];
@@ -166,9 +201,24 @@ let y=i*.32,r=s=>[[-.105,7.6],[-.063,7.72],[.056,7.72],[.105,7.6]].map(([h,z])=>
 web(g,r(-1),r(1),[D,Y,W],0,false,true)
 }
 pl(g,0,1.6,7.614,.62,.09,.014,$,K,.03,0,.45);
-return H.scaled(g,1/16)
+return H.scaled(weld(g),1/16)
 });
-let lining=k=>H.scaled(H.loft(G(),q("-185,226,212,98,0,-23 -124,285,252,106,0,-24 19,323,277,121,0,-26 275,366,291,116,0,-25 466,367,297,135,0,-25 571,339,282,131,0,-23 674,262,231,116,0,-35 722,184,158,78,0,-52"),[I,O,P,I,S,D,E]),k.u);
+let lining=w=>{
+let g=H.loft(G(),q("-185,226,212,98,0,-23 -124,285,252,106,0,-24 19,323,277,121,0,-26 275,366,291,116,0,-25 466,367,297,135,0,-25 571,339,282,131,0,-23 674,262,231,116,0,-35 722,184,158,78,0,-52"),[I,O,P,I,S,D,E]);
+if(w){
+let c="#f3f1e6",f=([x,y,z],i)=>[x*.91,2.5+(y-2.5)*(y>2.5?.88:.78+.028*i),z*.93-.07],r=dome.slice(4).filter((_,i)=>i%2==0).map((r,i)=>r.map(p=>f(p,i))),a=(k,d)=>r[0].map(([x,y,z])=>[x*k,2.5+(y-2.5)*k,z+d]);
+web(g,a(.6,-.8),a(.95,.12),P);
+web(g,a(.95,.12),a(1,.12),"#ff9900");
+web(g,a(1,.12),r[0],"#ff9900");
+skin(g,r,()=>c,2);
+mark(g,p=>f(p));
+H.loft(g,q("-15,165,250,85,0,-8 35,245,300,120,0,-10 130,275,310,120,0,-10 200,250,275,112,0,-12"),["#c5ccd0","#e6ebec","#c5ccd0"]);
+pl(g,0,6.49,2.3,2.3,.32,2.3,"#e6ebec","#8e959a");
+pl(g,0,6.49,4.55,1.7,.24,.16,"#dff8ff",P,.1,0,.8);
+for(let s of ss)rot(g,14,(x,y,d)=>[s*(1.45+.3*d)+x,.6+y*.9,2.6+d],[[.98,-.3],[1.05,.45,"#8e959a"],[1.05,.95,"#f3f1e6"],[.9,1.08,"#f3f1e6"],[.72,1.08,"#ff9900"],[.62,1,"#485058"]])
+}
+return g
+};
 let badge=(g,x,y,z,f=1,r=1,k=.14)=>{
 let at=(a,b,d)=>[x+f*a*r,y+b*r,z+f*(d+k*a)*r];
 rot(g,12,at,[[1.08,-.51],[1.16,-.17,P],[1.11,-.04,E],[1.02,0,K],[.94,.02,"#319518",.18],[.89,.026,O]]);
@@ -207,6 +257,7 @@ pt(g,v[0],I,0,s<0);
 pt(g,v.at(-1),I,0,s>0)
 };
 tape(1.59,7.9,()=>0,.43,.22,[I,O,T,I]);
+tube(g,q("660,340,276,0,0 780,330,284,0,0 860,305,268,0,0"),j=>j?D:E,24,0);
 for(let s of ss){
 tape(1.57,7.78,y=>s*(2.62+.17*mx(0,y-4)),.14,.21,[I,K,E,P]);
 tape(1.76,7.81,y=>s*(.81+.22*(y-1.76)),.43,.27,[P,E,Y,P],-1);
@@ -234,7 +285,7 @@ pin(.49*s,1.19,.46,.53,.61,.09,T,S);
 pin(.49*s,1.19,.55,.36,.13,.02,X)
 }
 pin(0,1.19,.46,.19,.65,.124,$,Y,.05,0,.34);
-return H.scaled(g,k.u)
+return H.scaled(weld(g),k.u)
 };
 let sub=(p,q)=>p.map((c,i)=>c-q[i]),dot=(p,q)=>p.reduce((a,c,i)=>a+c*q[i],0),cross=(p,q)=>[1,2,0].map((i,j)=>p[i]*q[(j+2)%3]-p[(j+2)%3]*q[i]),vert=(g,i)=>aa(g.verts.slice(3*i,3*i+3)),append=(g,b,f=v=>v)=>{
 let n=g.verts.length/3;
@@ -243,16 +294,42 @@ g.verts.push(...f(vert(b,i)));
 if(g.normals)g.normals.push(0,0,0)
 }
 for(let a of b.faces)g.faces.push({...a,i:aa(a.i,j=>j+n)})
+},part=(g,c)=>{
+let v=g.verts,n=g.normals,at={};
+g.faces=g.faces.flatMap(f=>{
+let r=[[],[]];
+f.i.forEach((i,j)=>{
+let k=f.i[(j+1)%f.i.length],p=v[3*i]-c,q=v[3*k]-c;
+r[+(p>0)].push(i);
+if(p*q<0){
+let e=mn(i,k)+"_"+mx(i,k),t=p/(p-q);
+if(!(e in at)){
+at[e]=v.length/3;
+for(let a=0;a<3;a++){
+v.push(v[3*i+a]+t*(v[3*k+a]-v[3*i+a]));
+if(n)n.push(n[3*i+a]+t*(n[3*k+a]-n[3*i+a]))
+}
+}
+for(let l of r)l.push(at[e])
+}
+});
+return r.filter(i=>i.length>2).map(i=>({...f,i}))
+})
+},flat=g=>{
+let v=[];
+for(let f of g.faces)f.i=aa(f.i,i=>v.push(...vert(g,i))/3-1);
+g.verts=v;
+return g
 },side=(g,s,x,y,z)=>(a,b,d,w,h,t,c,k=I,r=.07)=>{
 let p=H.rect(a-w/2,a+w/2,b-h/2,b+h/2,0,mn(r,w*.3,h*.3));
 H.slab(g,p.map(([u,v])=>[x+s*d,y+v,z-s*u]),[s,0,0],t,.91,c,k)
-},sole=(g,x,y,z,w,d)=>{
-let row=(h,r)=>[y+h,w+r,d+r,mn(.39,d*.38),x,z];
+},sole=(g,x,y,z,w,d,b)=>{
+let row=(h,r)=>[y+h,w+r,d+r,mn(.39,d*.38),x,z,b];
 H.loft(g,[row(.015,-.09),row(.085,0),row(.22,0),row(.27,-.045)],[I,E,Y]);
 let n=mx(2,Math.round(d*2.5));
 for(let i=0;i<n;i++){
-let a=z-d+(i+.5)*2*d/n,b=i&&i<n-1?w-.015:w-.22;
-H.loft(g,[[y,b-.06,.135,.07,x,a],[y+.115,b,.15,.08,x,a]],P)
+let a=z-d+(i+.5)*2*d/n,r=i&&i<n-1?w-.015:w-.22,e=b?r*mn(1,.7+i/n):r;
+H.loft(g,[[y,e-.06,.135,.07,x,a],[y+.115,e,.15,.08,x,a]],P)
 }
 };
 let build=(k,w)=>{
@@ -269,7 +346,7 @@ for(let i of f.i)for(let a=0;a<3;a++){
 let x=v[3*i+a]/u;
 l[a]=mn(l[a],x);h[a]=mx(h[a],x)
 }
-let[x,y,z]=l.map((v,i)=>(v+h[i])/2),b=s&&pick(x,y+dy,z,s);
+let[x,y,z]=l.map((v,i)=>(v+h[i])/2),b=s&&pick(x,y+dy,z,s,hy(...h.map((v,i)=>v-l[i])));
 return b&&(b==1?aa(f.color):R(b))
 }));
 if(n)o.normals=[];
@@ -297,14 +374,17 @@ l[j]=mn(l[j],v);h[j]=mx(h[j],v)
 }
 if(l[0]>h[0])return a==-99&&b==99?[0,0,0,1,1,1]:box(g);
 return l.map((v,i)=>(v+h[i])/2).concat(l.map((v,i)=>(h[i]-v)/2))
-},belt=(g,m,y,h,c)=>{
-let[x,,z,w,,d]=box(m,y-h-.18,y+h+.18),row=(a,b)=>[y+a,w+b,d+b,mn(w,d)*.47,x,z];
+},belt=(g,m,y,h,c,k=1)=>{
+let[x,,z,w,,d]=box(m,y-h-.18,y+h+.18);
+w*=k;d*=k;
+let row=(a,b)=>[y+a,w+b,d+b,mn(w,d)*.55,x,z];
 H.loft(g,[row(-h,-.045),row(-h+.065,.105),row(h-.065,.105),row(h,-.035)],[P,c,T]);
 return[x,z,w,d]
-},leg=(x,y,z,s)=>s>1||(-y>7.6?I:-y>5.3?(-y<5.55||ab(y+6.4)<.12?U:P):ab(x)>1.25?K:E),jacket=(x,y,z,s)=>{
-if(s>1)return s>2?(pts.push([x,y,z]),1):y>.9&&y<2.4&&P;
+},leg=(x,y,z,s)=>s>1||(-y>7.6?I:-y>5.3?(-y<5.55||ab(y+6.4)<.12?U:P):ab(x)>1.25?K:E),jacket=(x,y,z,s,d)=>{
+if(s>2||y>9.3||s<2&&z>1.9&&d<.12)return 0;
+if(s>1)return y>.9&&y<2.4&&P;
 if(y>1)pts.push([x,y,z]);
-return y<1.5||y>9.8?E:ab(x)>2.9?S:D
+return y<1.5?E:ab(x)>2.9?S:D
 },ts=p.torso.skins;
 body.torso=ts.rest=paint(ts.rest,0,jacket);
 ts.seated=ts.moving=paint(ts.moving,0,jacket);
@@ -365,7 +445,7 @@ pl(g,x,y+j*.37,a+.505,1.09,.085,.043,j>0?Y:T,E);
 pl(g,x+j*.86,y,a+.36,.12,.32,.09,U,P)
 }
 for(let h of[-5.71,-6.44]){
-let b=h-dy,[x,z,w,d]=belt(g,calf,b,.205,h>-6?O:S);
+let b=h-dy,[x,z,w,d]=belt(g,calf,b,.205,h>-6?O:S,h>-6?.92:.86);
 pl(g,x+s*.32,b,z+d-.13,1.03,.34,.29,T,P);
 pl(g,x+s*.32,b,z+d+.145,.68,.16,.05,P,U)
 }
@@ -373,7 +453,7 @@ put(g,calf,dy-2.5,dy-.32,dy)
 }
 {
 let g=G(),[x,y,z,w,h,d]=box(boot),a=z-d,b=tz-.57;
-if(b>a+.4)sole(g,x,y-h,(a+b)/2,w+.08,(b-a)/2);
+if(b>a+.4)sole(g,x,y-h,(a+b)/2+.1,w*.86,(b-a)/2-.1,[w*.34,(b-a)*.34]);
 put(g,boot,-99,fy-.12,fy)
 }
 {
@@ -389,14 +469,14 @@ body.leg=p.legR.skins.stand;
 body.legL=p.legL.skins.stand;
 for(let[key,f]of[["arm",y=>y<-.8&&y>-1.25?X:y<-1.25&&y>-1.4?T:D],["forearm",y=>y<-4.4?S:y<-4.2?U:D],["hand",()=>S]])for(let n of[key+(key=="hand"?"R":""),key+"L"])body[n]=paint(body[n],0,(x,y,z,s)=>s>1||f(y));
 for(let s of ss){
-let r=s<0,arm=p[r?"armR":"armL"],x=s*.09,g=G();
+let r=s<0,x=s*.09,g=G();
 H.loft(g,[[-2.9,1.68,1.8,.6,x,-.19],[-3.6,1.78,1.91,.6,x,-.29],[-4.7,1.75,1.9,.6,x,-.49],[-5.4,1.46,1.56,.5,x,-.54]],[S,K,S]);
-A(arm,N({geometry:H.scaled(g,u)}));
+append(body[r?"arm":"armL"],flat(H.scaled(g,u)));
 let c=G(),m=body[r?"forearm":"forearmL"],[a,z,w,d]=belt(c,m,-4.79,.39,E);
 pl(c,a,-4.79,z+d-.17,1.38,.76,.34,E,I);
 pl(c,a,-4.79,z+d+.15,1.15,.55,.075,P,T);
 for(let j=-1;j<=1;j++)pl(c,a+j*.31,-4.81,z+d+.218,.16,.28,.049,j==1?$:Y,E,.02,-.23,j==1?.58:0);
-A(arm,N({geometry:H.scaled(c,u),forearm:0}));
+append(m,flat(H.scaled(c,u)));
 let hand=body[r?"handR":"handL"],b=G(),[u0,v,h,l,k0,n]=box(hand),f=side(b,s,u0+s*l,v,h);
 f(0,0,-l*.53,n*1.39,k0*1.36,l*.56,P,I,.22);
 for(let j=-1;j<=1;j++){
@@ -408,7 +488,11 @@ for(let j of ss)if(r)f(0,j*k0*.216,.031,n*1.26,.052,.035,I,P);
 else f(j*n*.216,-k0*.12,.031,.052,k0*1.01,.035,I,P);
 append(hand,H.scaled(b,u))
 }
-A(p.torso,N({geometry:coat(k,pts)}));
+let gear=coat(k,pts),wide=.3*mx(...ts.rest.verts.concat(gear.verts).filter((_,i)=>i%3==0));
+for(let g of new Set([ts.rest,ts.moving])){
+for(let s of ss)part(g,s*wide);
+append(g,gear)
+}
 let eyes=G(),en=[];
 for(let s of ss)glass(eyes,s);
 t.headGlassFaces=eyes.faces.length;
@@ -422,8 +506,8 @@ let a=si(.22)*s,c=co(.22),x=.65*((p[0]-1.96*s)*c-(p[2]-3.94)*a);
 en.push(a+c*x,.65*(p[1]-3.83),c-a*x)
 }else en.push(...sub(p,[1.96*s,3.83,3.94]).map((x,j)=>[.22*s,0,1][j]+.6*x))
 }
-let head=()=>{
-let g=lining(k);
+let head=w=>{
+let g=H.scaled(lining(w),u);
 g.normals=en.concat(g.verts.map(()=>0));
 g.verts=eyes.verts.map(x=>x*k.h/16).concat(g.verts);
 g.faces=eyes.faces.concat(g.faces.map(f=>({...f,i:f.i.map(i=>i+n)})));
@@ -431,8 +515,7 @@ g.smooth=true;
 return g
 };
 t.headGlossFaces=eyes.faces.length;
-body.portrait=body.headOpen=head();
-body.headClosed=head();
+body.portrait=body.headOpen=body.headClosed=head(!t.equipmentBare);
 return body
 };
 let stick=h=>{
@@ -511,25 +594,9 @@ H.slab(g,m(q("-33,19 25,21 32,67 14,102 -19,89")).map(([x,y])=>[x,y,.116]),up,.0
 for(let[x,y]of[[.06,.44],[-.1,.62],[.19,.65]])H.slab(g,H.rect(x*s-.034,x*s+.034,y-.03,y+.03,.154),up,.009,.9,"#7d5a5c");
 let t=plate(q("-430,0 410,20 340,380 75,880 -65,900 -300,550",1000),.095);
 turn(t,1.97,.18*s,.23*s,0,1.06,.06);
-return turn(M(g,t),-.14,.3*s,-.62*s,1.18*s,7.78,3.34)
-},back=q("0,105,113,44 53,151,145,62 125,152,151,59 250,130,128,52,0,-19 345,155,166,66 435,172,181,71,0,8 521,170,176,74 591,143,145,56,0,-19 635,94,95,41,0,-38"),tick=g=>{
-q("90,50 140,110 180,20 220,140 250,80 290,35 320,120 350,60 390,150 410,25 120,170 300,180 200,95 450,100 60,130 160,60 270,160 340,15 370,100 420,170 480,50 230,10 100,90 330,155").forEach(([t,a],n)=>{
-let w=.06+n%3*.025;
-for(let s of ss){
-let r=t+(s>0?.35:0),i=0;
-while(i<back.length-2&&back[i+1][0]<r)i++;
-let b=back[i],c=back[i+1],f=(r-b[0])/(c[0]-b[0]),m=j=>(b[j]||0)+((c[j]||0)-(b[j]||0))*f,z=r-3,h=4.3-m(5)+m(2),v="#b9a999";
-if(a<.6){
-let x=s*a*(m(1)-.6);
-H.slab(g,[[x-w,h,z-w],[x+w,h,z-w],[x+w,h,z+w],[x-w,h,z+w]],[0,1,0],.012,1,v)
-}else{
-let x=s*m(1),y=h-.6-(a-.6)*.9;
-H.slab(g,[[x,y-w,z-w],[x,y-w,z+w],[x,y+w,z+w],[x,y+w,z-w]],[s,0,0],.012,1,v)
-}
-}
-})
-};
-let santa=C(()=>{
+return turn(M(weld(g),weld(t)),-.14,.3*s,-.62*s,1.18*s,7.78,3.34)
+},back=sp(q("-300,50,40,0,-470 -270,105,90,0,-460 -210,142,116,0,-456 -120,138,118,0,-460 -40,130,127,0,-447 50,150,152,0,-424 140,168,170,0,-418 220,162,165,0,-425 290,125,130,0,-430 330,75,80,0,-430"));
+let soft=g=>{g.smooth=true;return g},santa=C(()=>{
 let a=q("0,100,0,370 0,260,-20,330 20,420,-50,260 70,550,-90,190 160,620,-130,130 260,600,-160,90 340,520,-180,65 390,420,-190,45",1000),r=R("#c8162e"),f=R("#b8122a"),w=R("#f5f0e8"),g=G(),rings=a.map(([x,y,z,h],i)=>{
 let b=a[mx(0,i-1)],c=a[mn(a.length-1,i+1)],u=c[0]-b[0],v=c[1]-b[1],l=hy(u,v)||1;
 return ar(12,k=>{
@@ -584,20 +651,24 @@ oval(a+.052,7.306,.014,.019,.11,"#e4b481")
 return g
 };
 let dogBody=()=>{
-let g=fore(back,white,4.3,-3);
-tick(g);
-H.loft(g,q("3140,760,780,310,0,2395 3760,1220,1040,430,0,2530 4470,1220,1100,440,0,2560 5160,1074,1015,412,0,2733 5870,1040,990,410,0,3000 6600,1000,950,400,0,3300",1000),white);
-let w=1.18,d=1.081,b=H.loft(G(),[[-.15,w-.04,d-.04,.41],[-.1,w,d,.45],[.1,w,d,.45],[.15,w-.04,d-.04,.41]],"#1f4a37",[false,false]);
-H.slab(b,[[.17,-.13,-d],[-.17,-.13,-d],[-.17,.13,-d],[.17,.13,-d]],[0,0,-1],.06,.7,gold);
-for(let y of[-.109,.109])H.loft(b,[[y-.013,w+.008,d+.008,.45],[y+.013,w+.008,d+.008,.45]],"#477760",[false,false]);
-for(let s of ss)for(let z of[-.41,0,.41])H.slab(b,[[-.045,-.046],[.045,-.046],[.045,.046],[-.045,.046]].map(([a,b])=>[s*w,b,z+a]),[s,0,0],.026,.76,gold);
+let g=G();
+tube(g,back,(j,i)=>j>5&&(i<2||i>17)?"#eaddd5":white);
+speck(g,back,84,.08,.88,pi,4.4,.062);
+turn(g,pi/2,0,0,0,0,0);
+tube(g,sp(q("300,50,45,0,250 340,95,80,0,250 410,120,100,0,250 490,120,106,0,260 550,108,102,0,285 610,102,97,0,310 670,100,93,0,332")),()=>white);
+let b=tube(G(),[[-.17,1.08,1],[-.12,1.15,1.07],[.12,1.15,1.07],[.17,1.08,1]].map(r=>[...r,0,0]),j=>j%2?"#1f4a37":"#477760",24,0);
+H.slab(b,[[.17,-.13,-1.07],[-.17,-.13,-1.07],[-.17,.13,-1.07],[.17,.13,-1.07]],[0,0,-1],.06,.7,gold);
+for(let i=1;i<12;i++){
+let a=pi+i*tt/12,[x,,z]=el([0,1.14,1.06,0,0],a),s=si(a),k=co(a);
+H.slab(b,ss.flatMap(i=>[-i,i].map(j=>[x+k*i*.05,j*.05,z-s*i*.05])),[s,0,k],.035,.7,gold)
+}
 turn(b,.55,0,0,0,5.714,2.98);
-let m=fore(q("0,880,590,290 470,911,570,283,0,40 940,800,530,234,0,74 1310,704,476,221,0,119 1530,568,398,194,0,134 1625,436,341,168,0,110",1000),white,6.52,4.29);
+let m=weld(fore(q("0,880,590,290 470,911,570,283,0,40 940,800,530,234,0,74 1310,704,476,221,0,119 1530,568,398,194,0,134 1625,436,341,168,0,110",1000),white,6.52,4.29));
 for(let s of ss)for(let[y,z,x]of[[6.32,5.3,.783],[6.46,5.42,.752],[6.3,5.54,.72],[6.47,5.2,.81]])H.slab(m,[[x+.007,y-.025,z-.025],[x-.007,y-.025,z+.025],[x-.007,y+.025,z+.025],[x+.007,y+.025,z-.025]].map(([a,b,c])=>[s*a,b,c]),[s,0,.24],.012,.82,"#9a8d82");
-let n=fore(q("0,291,173,100 174,345,197,105 314,329,182,111 390,252,142,93",1000),["#382f2e","#201e1e","#151414"],6.568,5.736);
+let n=weld(fore(q("0,291,173,100 174,345,197,105 314,329,182,111 390,252,142,93",1000),["#382f2e","#201e1e","#151414"],6.568,5.736));
 H.slab(n,H.rect(-.097,.094,6.635,6.673,6.126,.019),up,.006,1,"#544949");
 for(let s of ss)H.slab(n,H.rect(s*.131-.064,s*.131+.064,6.51,6.591,6.126,.031,s*.29),up,.008,.83,"#080708");
-let jaw=fore(q("0,720,290,120 750,627,245,130 1190,456,173,110 1390,319,113,74",1000),shade,5.866,4.367),lip=G(),smile=q("0,6390,5923 0,6110,5923 158,6062,5923 298,6059,5910 457,6058,5820 629,6057,5600 734,6070,5230 823,6126,4990 915,6200,4805",1000);
+let jaw=weld(fore(q("0,720,290,120 750,627,245,130 1190,456,173,110 1390,319,113,74",1000),shade,5.866,4.367)),lip=G(),smile=q("0,6390,5923 0,6110,5923 158,6062,5923 298,6059,5910 457,6058,5820 629,6057,5600 734,6070,5230 823,6126,4990 915,6200,4805",1000);
 for(let s of ss){
 let p;
 for(let[i,[x,y,z]]of smile.entries()){
@@ -612,12 +683,12 @@ p=r
 let tag=fore(q("0,177,210,85 46,204,237,94 91,178,206,79",1000),["#77502b",gold],4.855,3.905);
 H.slab(tag,H.rect(-.048,.048,5.012,5.14,3.791,.023),up,.2,.94,"#f6cc72");
 H.slab(tag,H.rect(-.092,.092,4.765,4.944,3.996,.067),up,.009,.84,"#f6c660");
-return M(g,dogHead(),b,tag,m,n,jaw,lip,ear(-1),ear(1),dogHat())
+return soft(M(g,dogHead(),b,tag,m,n,jaw,lip,ear(-1),ear(1),dogHat()))
 },dogLeg=r=>{
-let g=H.loft(G(),q(r?"-3800,502,765,259,0,250 -3580,544,788,234,0,250 -3330,426,469,172 -2180,363,411,153,0,-161 -1950,414,470,160,0,-190 -1280,490,605,190,0,51 -658,660,786,235,0,147 350,727,850,265":"-3800,540,790,256,0,246 -3580,572,820,268,0,238 -3310,460,531,172,0,48 -2550,411,459,145 -1740,438,490,163 -860,550,607,226 560,716,748,264",1000),[shade,white]);
-for(let x of[-.167,.167])H.slab(g,H.rect(x-.021,x+.021,-3.791,-3.58,r?1.041:1.059,.017),up,.009,.8,"#9e938c");
-if(!r)for(let[x,y,f]of[[-.1,-2.6,.467],[.14,-2.2,.472],[-.05,-1.6,.509],[.12,-3,.53],[.02,-1.1,.575]])H.slab(g,H.rect(x-.04,x+.04,y-.04,y+.04,f),up,.013,.85,"#8c837c");
-return g
+let a=sp(q(r?"-380,40,58,0,24 -372,52,72,0,24 -350,50,69,0,20 -325,39,48,0,4 -285,34,39,0,-13 -220,35,41,0,-25 -175,41,51,0,-20 -110,55,73,0,5 -30,68,95,0,18 50,68,100,0,14 110,46,70,0,5 135,14,24,0,0":"-380,42,58,0,22 -372,54,72,0,22 -350,52,69,0,18 -325,42,50,0,5 -285,38,42,0,0 -220,40,44,0,0 -140,47,54,0,0 -60,60,72,0,0 30,68,85,0,5 95,48,60,0,5 120,16,22,0,5"),2),g=tube(G(),a,j=>j<2?shade:white,16);
+for(let x of[-.3,0,.3])tube(g,[[-3.79,.08,.08],[-3.72,.17,.2],[-3.55,.17,.2],[-3.42,.07,.08]].map(v=>[...v,x,x?.76:.84]),j=>j?white:shade,8);
+speck(g,a,r?9:20,.34,r?.66:.8,0,3.6,.05);
+return soft(g)
 },dog=k=>{
 let u=k.u*1.61,h=k.h,node=N({position:{x:1.45*h,y:-k.legH,z:-.2*h},geometry:H.scaled(dogBody(),u)}),f=H.scaled(dogLeg(false),u),b=H.scaled(dogLeg(true),u);
 node.legs=[[-.8,2.2,f],[.8,2.2,f],[-.85,-2,b],[.85,-2,b]].map(([x,z,g])=>{
@@ -625,8 +696,8 @@ let n=N({position:{x:x*u,y:3.8*u,z:z*u},geometry:g});
 A(node,n);
 return n
 });
-let tail=H.loft(G(),q("0,32,32,12 130,26,26,10,0,12 290,17,17,6,0,42 410,7,7,3,0,80"),white);
-node.tail=N({position:{x:0,y:4.9*u,z:-3*u},geometry:H.scaled(turn(tail,-(pi/2+1.1),0,0,0,0,0),u)});
+let tail=tube(G(),sp(q("-45,10,12,0,0 -20,28,31,0,0 40,29,31,0,2 140,22,23,0,10 260,14,14,0,34 370,8,8,0,74 420,3,3,0,100")),()=>white,12);
+node.tail=N({position:{x:0,y:5.1*u,z:-2.8*u},geometry:soft(H.scaled(turn(tail,-2.25,0,0,0,0,0),u))});
 A(node,node.tail);
 node.packAt={y:6*u,z:-.6*u,scale:.45};
 return node
