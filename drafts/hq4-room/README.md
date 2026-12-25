@@ -12,8 +12,8 @@ folder and the island does not read it.
 | `review/HQ-13-portrait-119.json` | the same room with the portrait opening 119° instead of 100°: 2 flags |
 | `pictures/` | `editor-day`, `editor-night` and `editor-turned` come from `interior-preview.mjs`; the rest use the same detached editor with the camera inside the room |
 
-**Cost:** 39,305 of 40,000 vertices, 24,827 of 30,000 faces, 48,328 of 60,000 triangles, 65,457 of 65,536 picture pixels,
-1,777 of 2,048 KB, 32 parts.
+**Cost:** 38,743 of 40,000 vertices, 24,679 of 30,000 faces, 48,030 of 60,000 triangles, 65,457 of 65,536 picture pixels,
+1,762 of 2,048 KB, 32 parts.
 
 **Checks made** with rock `2ea704fccab91c6146c5b9dad70c1b2b65d4915c`, from an `oogaboogaland` checkout:
 
