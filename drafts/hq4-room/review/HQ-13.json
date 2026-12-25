@@ -1,0 +1,23 @@
+{
+  "nodes": 32,
+  "meshes": 33,
+  "vertices": 39305,
+  "faces": 24827,
+  "triangles": 48328,
+  "pixels": 65457,
+  "interactions": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "turn",
+    "turn",
+    "turn",
+    "turn"
+  ],
+  "review": [],
+  "activation": false,
+  "roomKey": "HQ-13",
+  "issues": [],
+  "preview": true
+}
