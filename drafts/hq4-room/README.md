@@ -12,10 +12,10 @@ folder and the island does not read it.
 | `review/HQ-13-portrait-119.json` | the same room with the portrait opening 119° instead of 100°: 2 flags |
 | `pictures/` | `editor-day`, `editor-night` and `editor-turned` come from `interior-preview.mjs`; the rest use the same detached editor with the camera inside the room |
 
-**Cost:** 38,743 of 40,000 vertices, 24,679 of 30,000 faces, 48,030 of 60,000 triangles, 65,457 of 65,536 picture pixels,
-1,762 of 2,048 KB, 32 parts.
+**Cost:** 38,799 of 40,000 vertices, 24,711 of 30,000 faces, 48,094 of 60,000 triangles, 65,457 of 65,536 picture pixels,
+1,764 of 2,048 KB, 32 parts.
 
-**Checks made** with rock `2ea704fccab91c6146c5b9dad70c1b2b65d4915c`, from an `oogaboogaland` checkout:
+**Checks made** with rock `ccb7d8c71ef7cb91d20d7a0e1fc08dd360d7c538`, from an `oogaboogaland` checkout:
 
 ```sh
 node scripts/room-format.mjs <this folder>/room.json
@@ -26,5 +26,8 @@ node scripts/interior-preview.mjs HQ-13 <this folder>/room.json untracked/hq4
 Change both from `"yaw":1.75` (100°) to `"yaw":2.0734511513692637` (119°). The swing then
 passes through the space kept for a seat on the couch beside it, `couch-3`.
 
-**Not checked:** the room at HQ 4 itself (the tool does not take that key), walking, occupancy, an Ooga asleep in this
+**Too big to publish:** the publication pilot allows 96 KiB, 24 meshes and 8,000 triangles. This is a detached review
+file only.
+
+**Not checked:** the full 3.5 m window (the preview draws a smaller one), the room at HQ 4 itself (the tool does not take that key), walking, occupancy, an Ooga asleep in this
 bed, and phones. The number on the flap board and the TV are still pictures; nothing here is live.
