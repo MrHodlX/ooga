@@ -1,0 +1,27 @@
+{
+  "nodes": 32,
+  "meshes": 19,
+  "vertices": 3056,
+  "faces": 1119,
+  "triangles": 3668,
+  "pixels": 0,
+  "interactions": [],
+  "review": [],
+  "activation": false,
+  "roomKey": "HQ-13",
+  "issues": [],
+  "preview": true,
+  "sha256": "0a527d5880464f20cfc4739854dac3fce51b08a8a54122251e85eb64c253b4c1",
+  "bytes": 98049,
+  "normalizedBytes": 98049,
+  "limits": {
+    "bytes": 98304,
+    "normalizedBytes": 98304,
+    "nodes": 32,
+    "meshes": 24,
+    "triangles": 8000
+  },
+  "over": {},
+  "blockers": [],
+  "examples": []
+}

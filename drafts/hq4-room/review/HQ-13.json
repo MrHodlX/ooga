@@ -1,9 +1,9 @@
 {
-  "nodes": 32,
-  "meshes": 33,
-  "vertices": 38799,
-  "faces": 24711,
-  "triangles": 48094,
+  "nodes": 33,
+  "meshes": 34,
+  "vertices": 39271,
+  "faces": 24998,
+  "triangles": 48640,
   "pixels": 65457,
   "interactions": [
     "seat",

@@ -1,0 +1,45 @@
+{
+  "nodes": 33,
+  "meshes": 34,
+  "vertices": 39271,
+  "faces": 24998,
+  "triangles": 48640,
+  "pixels": 65457,
+  "interactions": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "turn",
+    "turn",
+    "turn",
+    "turn"
+  ],
+  "review": [],
+  "activation": false,
+  "roomKey": "0,-7,23.25",
+  "issues": [],
+  "preview": true,
+  "sha256": "a9b37d6b8b704c8a03f80f5b0a3c446f9cd03f29ae2799b0917f97c88816434b",
+  "bytes": 1825048,
+  "normalizedBytes": 1825048,
+  "limits": {
+    "bytes": 98304,
+    "normalizedBytes": 98304,
+    "nodes": 32,
+    "meshes": 24,
+    "triangles": 8000
+  },
+  "over": {
+    "bytes": 1726744,
+    "normalizedBytes": 1726744,
+    "nodes": 1,
+    "meshes": 10,
+    "triangles": 40640
+  },
+  "blockers": [
+    "Reserved door. Keep this preview detached.",
+    "Reduce the artwork to the publication limits."
+  ],
+  "examples": []
+}
