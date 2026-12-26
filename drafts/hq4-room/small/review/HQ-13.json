@@ -1,19 +1,27 @@
 {
   "nodes": 32,
-  "meshes": 19,
-  "vertices": 3056,
-  "faces": 1119,
-  "triangles": 3668,
-  "pixels": 0,
-  "interactions": [],
+  "meshes": 11,
+  "vertices": 3004,
+  "faces": 1100,
+  "triangles": 3579,
+  "pixels": 320,
+  "interactions": [
+    "seat",
+    "seat",
+    "seat",
+    "seat",
+    "turn",
+    "turn"
+  ],
+  "moving": 2,
   "review": [],
   "activation": false,
   "roomKey": "HQ-13",
   "issues": [],
   "preview": true,
-  "sha256": "0a527d5880464f20cfc4739854dac3fce51b08a8a54122251e85eb64c253b4c1",
-  "bytes": 98049,
-  "normalizedBytes": 98049,
+  "sha256": "e219ef7ea84e98971b33e1b3a54ff0f2b3e49e3e1029eae6cb63578f52f71d73",
+  "bytes": 98298,
+  "normalizedBytes": 98298,
   "limits": {
     "bytes": 98304,
     "normalizedBytes": 98304,
@@ -22,6 +30,8 @@
     "triangles": 8000
   },
   "over": {},
+  "reserved": false,
+  "portable": true,
   "blockers": [],
   "examples": []
 }

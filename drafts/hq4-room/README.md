@@ -11,7 +11,7 @@ folder and the island does not read it.
 | `review/HQ-13.json` | the format's own report at HQ-13: 0 clearance flags |
 | `review/HQ-4.json` | the owner check at HQ 4 itself (`0,-7,23.25`): 0 clearance flags; the file is over the publication limits |
 | `review/HQ-13-portrait-119.json` | the same room with the portrait opening 119° instead of 100°: 2 flags |
-| [`small/`](small/README.md) | a small edition that fits the publication limits |
+| [`small/`](small/README.md) | a small edition that fits the publication limits, now redesigned as a lake cabin |
 | `pictures/` | `editor-day`, `editor-night` and `editor-turned` come from `interior-preview.mjs` at HQ 4; the rest use the same detached editor with the camera inside the room (`window`, `couch`, `tv` and `bed` were taken before the bear trap was added) |
 
 **Cost:** 39,271 of 40,000 vertices, 24,998 of 30,000 faces, 48,640 of 60,000 triangles, 65,457 of 65,536 picture pixels,

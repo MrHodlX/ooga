@@ -1,24 +1,32 @@
-# HQ 4 bedroom, small edition
+# HQ 4 bedroom, small edition: the lake cabin
 
-The [full draft](../README.md) rebuilt to fit the publication pilot's limits. Also **not published**: `ooga.json` does not
-name this folder and the island does not read it.
+A warm timber cabin after pond hockey, built to fit the publication pilot's limits. Also **not published**: `ooga.json`
+does not name this folder and the island does not read it.
 
 | | This file | Limit |
 |---|---:|---:|
-| Bytes | 98,049 | 98,304 |
+| Bytes | 98,298 | 98,304 |
 | Parts | 32 | 32 |
-| Meshes | 19 | 24 |
-| Triangles | 3,668 | 8,000 |
+| Meshes | 11 | 24 |
+| Triangles | 3,579 | 8,000 |
 
-There are no pictures, turns, seats or motions in `room-data.json`. It is passive decor only, the bear trap included.
+**What it uses:** four seats (three on the couch and the desk chair), two turns (the TV and the portrait, which hides a
+wall safe), two swaying flames, a plank floor laid as floor art, and two small additive pictures (320 pixels in all) for
+the pools of lamplight.
 
-**Checks made** with rock `dc7c73863b5397c3c7314c82135221adea8c5a85`:
+**Checks made** with rock `70f1f737ef09be3afa883a56b9793a87542aa89c`:
 
 - `scripts/room-format.mjs --portable` accepts it.
-- `scripts/interior-preview.mjs --review` gives 0 clearance flags at HQ 4 (`0,-7,23.25`) and at HQ-13. The reports are in
-  `review/`. The day and night editor pictures were drawn at HQ 4.
+- `scripts/interior-preview.mjs --review` gives 0 clearance flags at HQ 4 (`0,-7,23.25`) and at HQ-13. The reports are
+  in `review/`.
+- `test/room-art-pilot.mjs` passes at both of its rooms.
+- In a local copy of the game, with this file at HQ-13: SIT worked on all four seats, TURN worked on the TV and the
+  portrait, and the console stayed clean.
 
-**Different from the full draft:** simpler shapes throughout, a rug about 9 % shorter, planks that stop before the longest
-shared entrance, a blanket that hangs over the foot and side of the bed, and a TV and portrait that stay still.
+**Pictures:** `editor-day` and `editor-night` come from the review at HQ 4. The rest were taken in that local copy of the
+game at HQ-13, at 20:00 (`door-day` at 12:00).
 
-**Not checked:** walking, an Ooga asleep in this bed, and phones.
+**Different from the [full draft](../README.md):** a stove takes the place of the wardrobe, and the walls, floor and
+lighting are new.
+
+**Not checked:** a second player, an Ooga asleep in this bed, and phones.
