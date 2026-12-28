@@ -1,9 +1,9 @@
 {
   "nodes": 32,
-  "meshes": 11,
-  "vertices": 3004,
-  "faces": 1100,
-  "triangles": 3579,
+  "meshes": 12,
+  "vertices": 3036,
+  "faces": 1096,
+  "triangles": 3403,
   "pixels": 320,
   "interactions": [
     "seat",
@@ -19,9 +19,9 @@
   "roomKey": "0,-7,23.25",
   "issues": [],
   "preview": true,
-  "sha256": "e219ef7ea84e98971b33e1b3a54ff0f2b3e49e3e1029eae6cb63578f52f71d73",
-  "bytes": 98298,
-  "normalizedBytes": 98298,
+  "sha256": "2f5193ddca6944c8e1234211e5da2f096cc8330c8cbda339aa5f3fd0bb8ee290",
+  "bytes": 98266,
+  "normalizedBytes": 98266,
   "limits": {
     "bytes": 98304,
     "normalizedBytes": 98304,
